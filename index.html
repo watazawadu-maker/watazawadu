@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>وَتَزَوَّدُوا</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main>
+    <header>
+      <img src="logo.jpg" alt="وَتَزَوَّدُوا">
+      <nav>
+        <button type="button" id="tab-msg" class="tab on">رسالة التذكير</button>
+        <button type="button" id="tab-log" class="tab">سجل الجهات والمعاملات</button>
+      </nav>
+    </header>
+
+    <div class="storage card">
+      <p id="fileStatus" role="status"></p>
+      <div class="actions">
+        <button type="button" id="openFile">فتح data.json موجود</button>
+        <button type="button" id="newFile">إنشاء ملف بيانات جديد</button>
+        <button type="button" id="resume" hidden>استئناف الحفظ في الملف</button>
+        <button type="button" id="download" class="ghost">تنزيل نسخة JSON</button>
+        <label class="button ghost">استيراد نسخة JSON<input type="file" id="import" accept=".json,application/json"
+            hidden></label>
+      </div>
+    </div>
+
+    <section id="page-msg" class="grid">
+      <div class="card">
+        <label>الشهر<input type="month" id="month"></label>
+        <label>مصرف الصدقة لهذا الشهر<textarea id="purpose" rows="3"></textarea></label>
+        <label>المبلغ المجموع (جنيه)<input id="amount" inputmode="numeric"></label>
+        <label>رقم المحفظة<input id="wallet" inputmode="tel" dir="ltr"></label>
+        <label>صيغة الرسالة<select id="template"></select></label>
+        <label class="check"><input type="checkbox" id="instapay" checked> إضافة تنبيه إنستاباي</label>
+        <fieldset>
+          <legend>الآيات والأحاديث (اختر واحدًا أو أكثر)</legend>
+          <div id="texts"></div>
+        </fieldset>
+      </div>
+      <div class="card result">
+        <label for="output">النتيجة النهائية (يمكنك التعديل عليها)</label>
+        <textarea id="output" rows="20"></textarea>
+        <p id="edited" class="note" hidden>تعديلاتك اليدوية محفوظة، ولن تتغير الرسالة مع تغيير الاختيارات.
+          <button type="button" id="regen" class="ghost">إلغاء التعديلات وإعادة التوليد</button>
+        </p>
+        <button type="button" id="copy">نسخ الرسالة</button>
+      </div>
+    </section>
+
+    <section id="page-log" hidden>
+      <form id="form" class="card">
+        <div class="fields">
+          <label>اسم الجهة<input id="name" required list="names"></label>
+          <label>التخصص<input id="specialty"></label>
+          <label>طريقة التواصل<input id="contact"></label>
+          <label>تاريخ التواصل<input type="date" id="date" required></label>
+          <label>المبلغ (اختياري)<input id="recAmount" inputmode="numeric"></label>
+          <label>رابط الصورة<input id="image" type="url" dir="ltr" placeholder="https://"></label>
+        </div>
+        <label>تفاصيل المعاملة<textarea id="details" rows="3"></textarea></label>
+        <div class="actions">
+          <button type="submit" id="save">حفظ</button>
+          <button type="button" id="cancel" class="ghost">تفريغ الخانات</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <div class="fields">
+          <label>فلتر باسم الجهة<input id="fName" type="search" list="names"></label>
+          <label>فلتر بالشهر<input id="fMonth" type="month"></label>
+        </div>
+        <button type="button" id="clearFilters" class="ghost">إظهار الكل</button>
+        <p id="summary"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>اسم الجهة</th>
+                <th>التخصص</th>
+                <th>طريقة التواصل</th>
+                <th>تاريخ التواصل</th>
+                <th>المبلغ</th>
+                <th>التفاصيل</th>
+                <th>رابط الصورة</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+      <datalist id="names"></datalist>
+    </section>
+
+    <p id="toast" role="status"></p>
+  </main>
+  <script src="texts.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
